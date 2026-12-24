@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://danilodg.github.io/contado-app/sitemap.xml

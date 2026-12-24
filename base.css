@@ -93,6 +93,11 @@ figcaption { font-size: .875rem; color: var(--muted); margin-top: 14px; text-ali
   .foot .wrap { grid-template-columns: 1fr 1fr } .foot .wrap > :first-child { grid-column: 1 / -1 }
   .head { margin-bottom: 2rem }
 }
+/* Linhas de cédula (waves, em build-pages.mjs): cada camada anda uma repetição inteira e volta ao começo sem emenda. */
+.waves { pointer-events: none }
+.waves svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; overflow: visible; will-change: transform; animation: flow 38s linear infinite }
+.waves svg:nth-child(2) { animation-duration: 52s; animation-direction: reverse }
+@keyframes flow { to { transform: translateX(-50%) } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }

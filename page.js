@@ -3,6 +3,7 @@ document.documentElement.classList.add('js')
 // No iPhone o instalador do Android não serve: o botão principal abre o app no navegador.
 if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
   document.querySelectorAll('[data-cta=primary]').forEach((a) => { a.href = 'app/'; a.removeAttribute('download'); a.textContent = 'Usar no iPhone' })
+  document.querySelectorAll('.hero [data-web], .top [data-web]').forEach((a) => a.remove())
 }
 const reveal = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target) } }), { threshold: 0.12 })
 // Dentro da página de escolha (quadro), tudo já aparece; o movimento se vê em tela cheia.
@@ -45,6 +46,7 @@ if (stage) {
     // A tela nova entra por cima da antiga, que continua inteira embaixo: nunca aparecem duas misturadas.
     layers.forEach((l, i) => { l.classList.toggle('was', i === current); l.classList.toggle('on', i === next) })
     current = next
+    live[next]?.__scenePlayer?.restart?.()
   }
   // No quadro da página de escolha quem rola é a página de fora: a posição vem dela, e o celular é levado junto.
   const host = isFramed ? window.top : window
@@ -68,6 +70,11 @@ if (stage) {
     narrow.addEventListener('change', place)
     place()
   }
+  // A frase do texto acende quando a cena mostra aquilo.
+  live.forEach((scene, i) => {
+    const parts = [...chapters[i].querySelectorAll('[data-part]')]
+    new MutationObserver(() => parts.forEach((p) => p.classList.toggle('now', p.dataset.part === scene.dataset.state))).observe(scene, { attributes: true, attributeFilter: ['data-state'] })
+  })
   let queued = false
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; follow() }) } }
   host.addEventListener('scroll', queue, { passive: true })

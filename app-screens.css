@@ -226,11 +226,16 @@
 .app .ff-seg button{ border-radius: var(--ct-r-s); min-width: 0px; min-height: 38px; color: var(--text-muted); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; background: 0px 0px; border: 0px; padding: 0px 0.4rem; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; overflow: hidden; }
 .app .ff-seg button.is-on{ color: var(--text-main); }
 .app .ff-seg--sm button{ min-height: 34px; font-size: 0.85rem; }
+.app .ff-stepper{ box-sizing: border-box; border: 1px solid var(--input-border); border-radius: var(--ct-r-s); background: var(--input-bg); justify-content: space-between; align-items: center; min-height: 42px; padding: 3px; display: flex; }
+.app .ff-step-btn{ background: var(--nav-bg); width: 34px; height: 34px; color: var(--text-main); cursor: pointer; border: 0px; border-radius: 6px; place-items: center; display: grid; }
+.app .ff-step-btn:disabled{ opacity: 0.35; cursor: not-allowed; }
+.app .ff-step-value{ font-variant-numeric: tabular-nums; min-width: 0px; color: var(--text-main); white-space: nowrap; font-weight: 700; }
 .app .ff-money-wrap{ gap: 0.5rem; display: grid; }
 .app .ff-money{ cursor: text; justify-content: center; align-items: baseline; gap: 0.35rem; display: flex; }
 .app .ff-money-cur{ font-family: var(--ct-display); color: var(--text-muted); font-size: 1.4rem; font-weight: 600; }
 .app .ff-money input{ width: 9ch; min-width: 3.5ch; max-width: 100%; color: var(--text-main); caret-color: var(--ct-verde-m); font-family: var(--ct-display); letter-spacing: -0.03em; text-align: center; background: 0px 0px; border-width: 0px 0px 2px; border-style: none none solid; border-color: currentcolor currentcolor rgba(0, 0, 0, 0); border-image: none; border-radius: 0px; outline: none; padding: 0.1rem 0.25rem; font-size: clamp(2.3rem, 31.2px, 3.2rem); font-weight: 600; line-height: 1.05; }
 .app .ff-money input{ field-sizing: content; width: auto; }
+.app .ff-money input.is-income{ color: var(--ct-entrada); }
 .app .ff-money input::placeholder{ color: var(--ct-linha); }
 .app .ff-pop,.app .ff-switch-thumb,.app .ff-seg-pill,.app .ff-chev{ transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
 .app .page-header{ align-items: center; gap: 1rem; min-height: 4.25rem; display: flex; }
@@ -326,21 +331,37 @@
 .app .txm-pay-text b{ font-size: 0.9rem; font-weight: 600; }
 .app .txm-pay-text span{ color: var(--text-muted); font-size: 0.78rem; }
 .app .txm-row{ grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr); align-items: end; gap: 0.35rem 0.75rem; display: grid; }
+.app .txm-row > .ff-field:only-child{ grid-column: 1 / -1; }
+.app .txm-when-text{ flex: 1 1 0%; min-width: 0px; font-size: 0.85rem; font-weight: 600; line-height: 1.2; }
 .app .txm-actions{ flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5rem; margin-top: 0.25rem; display: flex; }
 .app .txm-form{ gap: 0.75rem; }
 .app .txm-grid{ gap: 0.6rem; }
 .app .txm-chip{ padding: 0.35rem 0.6rem; font-size: 0.82rem; }
 .app .txm-row{ column-gap: 0.6rem; }
 .app .txm-actions > *{ flex: 1 1 auto; }
+.app .tf-path{ grid-template-columns: minmax(0px, 1fr) 44px minmax(0px, 1fr); align-items: start; gap: 0.4rem; display: grid; }
+.app .tf-swap{ border: 1px solid var(--ct-linha); background: var(--ct-superficie); width: 44px; height: 44px; color: var(--ct-verde-m); cursor: pointer; border-radius: 50%; place-items: center; margin-top: 1.55rem; padding: 0px; display: grid; }
+.app .tf-path{ grid-template-columns: minmax(0px, 1fr) 44px; gap: 0.75rem 0.6rem; }
+.app .tf-path > .ff-field{ grid-column: 1; }
+.app .tf-swap{ grid-area: 1 / 2 / 3 / 3; align-self: center; }
+.app .tf-swap svg{ transform: rotate(90deg); }
 .app .rec{ --rec-focus: 2px solid var(--accent-line); }
 .app .rec-section{ gap: 0.5rem; min-width: 0px; display: grid; }
 .app .rec-section__head{ justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0px 0.15rem; display: flex; }
 .app .rec-section__head h2{ margin: 0px; font-size: 1.05rem; }
 .app .rec-section__total{ color: var(--text-soft); font-weight: 600; }
+.app .rec-section__total--in{ color: var(--ct-entrada); }
+.app .rec-when{ text-align: left; cursor: pointer; align-items: center; gap: 0.5rem; width: 100%; display: flex; }
+.app .rec-when__chev{ color: var(--text-soft); flex: 0 0 auto; }
 .app .rec-side{ gap: 1rem; min-width: 0px; display: grid; }
 .app .rec-scope{ max-width: 30rem; }
 .app .rec-scope .ff-seg button{ min-height: 44px; }
 .app .rec-month,.app .rec-all{ gap: 1rem; min-width: 0px; display: grid; }
+.app .rec-sum{ border: 1px solid var(--ct-linha); background: var(--ct-superficie); border-radius: 18px; padding: 12px 14px; }
+.app .rec-sum dl{ grid-template-columns: repeat(3, minmax(min-content, 1fr)); gap: 8px; margin: 0px; display: grid; }
+.app .rec-sum dt,.app .rec-sum p{ color: var(--text-muted); font-size: 0.8125rem; }
+.app .rec-sum dd{ white-space: nowrap; margin: 2px 0px 0px; font-weight: 600; }
+.app .rec-sum__in{ color: var(--ct-entrada); }
 .app .rec-scope{ max-width: none; }
 .app .dash{ gap: 1.5rem; }
 .app .dash-cedula{ gap: 0.25rem; padding: 1.25rem 1.5rem; display: grid; }
@@ -502,6 +523,8 @@
 .app .tx-card-value{ white-space: nowrap; font-size: 1rem; font-weight: 600; line-height: 1.3; }
 .app .tx-card-value small{ color: var(--text-muted); font-size: 0.75rem; font-weight: 500; }
 .app .tx-card.is-income .tx-card-value{ color: var(--ct-entrada); }
+.app .tx-card[aria-pressed="true"]{ border-color: var(--ct-verde-m); background: var(--ct-verde-2); box-shadow: inset 0 0 0 1px var(--ct-verde-m); }
+.app .tx-card[aria-pressed="true"] .tx-card-label{ color: var(--text-main); }
 .app .tx-shortcuts{ gap: 8px; display: flex; }
 .app .tx-shortcut{ border: 1px solid var(--ct-linha); background: var(--ct-superficie); min-width: 0px; min-height: 48px; color: var(--text-main); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; text-align: left; cursor: pointer; border-radius: 16px; flex: 1 1 0%; align-items: center; gap: 8px; padding: 0px 10px 0px 14px; font-size: 0.875rem; font-weight: 600; display: flex; }
 .app .tx-shortcut > span{ white-space: nowrap; flex: 1 1 0%; }

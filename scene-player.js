@@ -70,6 +70,9 @@
     return errors
   }
 
+  /** Sinal de que a volta em curso foi abandonada para recomeçar (player.restart). */
+  const RESTART = Symbol('restart')
+
   /**
    * Relógio que pausa: guarda os motivos (fora da tela, aba escondida, a pessoa com o mouse em cima) e só anda
    * sem nenhum. As animações registradas param e voltam junto.
@@ -78,18 +81,22 @@
     const reasons = new Set()
     const animations = new Set()
     let waiters = []
+    // Recomeçar: a volta em curso para no próximo passo, mesmo pausada, e quem chamou começa outra.
+    let stopped = false
+    const check = () => { if (stopped) throw RESTART }
+    const wake = () => { const ready = waiters; waiters = []; ready.forEach(fn => fn()) }
     const control = {
+      restart() { stopped = true; animations.forEach(a => a.cancel()); wake() },
+      ready() { stopped = false },
       get paused() { return reasons.size > 0 },
       pause(reason) { reasons.add(reason); animations.forEach(a => a.pause()) },
       resume(reason) {
         reasons.delete(reason)
         if (reasons.size) return
         animations.forEach(a => a.play())
-        const ready = waiters
-        waiters = []
-        ready.forEach(fn => fn())
+        wake()
       },
-      whenPlaying() { return reasons.size ? new Promise(fn => waiters.push(fn)) : Promise.resolve() },
+      async whenPlaying() { check(); if (reasons.size) await new Promise(fn => waiters.push(fn)); check() },
       /** Espera ms de tempo tocando: pausa não conta. */
       async sleep(ms) {
         let left = ms
@@ -97,6 +104,7 @@
           await control.whenPlaying()
           const slice = Math.min(left, 40)
           await new Promise(fn => timers.set(fn, slice))
+          check()
           if (!reasons.size) left -= slice
         }
       },
@@ -105,6 +113,7 @@
         animations.add(animation)
         if (reasons.size) animation.pause()
         try { await animation.finished } catch { /* cancelada ao repetir */ } finally { animations.delete(animation) }
+        check()
       },
     }
     return control
@@ -189,7 +198,7 @@
       ripple.style.left = `${at.x}px`
       ripple.style.top = `${at.y}px`
       scene.appendChild(ripple)
-      control.track(ripple.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(1)', opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' })).then(() => ripple.remove())
+      control.track(ripple.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(1)', opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' })).catch(() => {}).then(() => ripple.remove())
       await control.sleep(170)
       cursor.classList.remove('is-pressed')
       await control.sleep(110)
@@ -309,17 +318,21 @@
       control.resume('user')
     })
 
+    player.restart = control.restart
     ;(async () => {
       for (;;) {
         scene.innerHTML = initial
         scene.removeAttribute('data-state')
-        addCursor()
-        await runSteps(steps, sceneOps(scene, control, { instant: false }), control, i => scene.setAttribute('data-scene-step', String(i + 1)))
-        scene.setAttribute('data-scene-step', 'done')
-        await control.sleep(Number(scene.getAttribute('data-loop-pause')) || 2600)
-        scene.classList.add('is-resetting')
-        await control.sleep(260)
         scene.classList.remove('is-resetting')
+        addCursor()
+        control.ready()
+        try {
+          await runSteps(steps, sceneOps(scene, control, { instant: false }), control, i => scene.setAttribute('data-scene-step', String(i + 1)))
+          scene.setAttribute('data-scene-step', 'done')
+          await control.sleep(Number(scene.getAttribute('data-loop-pause')) || 2600)
+          scene.classList.add('is-resetting')
+          await control.sleep(260)
+        } catch (e) { if (e !== RESTART) throw e }
       }
     })().catch(report)
     return player

@@ -16,20 +16,24 @@
  *
  * Ações (uma por passo; o seletor procura dentro da cena):
  *   point "<sel>"                     a seta desliza em curva até o elemento
- *   click "<sel>"                     desliza, aperta e solta a onda roxa
+ *   click "<sel>"                     desliza, aperta e solta a onda roxa; "press": true afunda o botão
  *   type "<sel>", text "..."          escreve letra a letra (campo ou texto); "speed" em ms por letra
  *   set "<sel>", addClass/removeClass/toggleClass "a b", attr {...}, text "..."   muda a tela
  *   state "nome"                      põe data-state="nome" na cena (o CSS da página mostra cada estado)
- *   show "<sel>" / hide "<sel>"       entra e sai (opacidade e 8 px)
+ *   show "<sel>" / hide "<sel>"       entra e sai (opacidade e 8 px); "from": "top" | "right" | "none" e "ms" mudam a entrada
+ *   insert "<sel>"                    item novo numa lista: os de baixo descem e abrem o lugar, ele aparece ("delay" em ms)
+ *   glow "<sel>"                      contorno claro que acende e apaga em volta do elemento ("ms"; "light": true em fundo escuro)
+ *   fly "<sel>", from "<sel>", to "<sel>"   leva um selo de um elemento a outro, em curva, e some ("ms")
  *   drag "<sel>", to "<sel>"          a seta leva o elemento até o destino, onde ele fica
  *   scroll "<sel>", to 320 | "<sel>"  rola uma lista dentro da cena
- *   count "<sel>", to 12              número subindo (só dentro da cena; número de prova aparece pronto)
+ *   count "<sel>", to 12              número subindo (só dentro da cena; número de prova aparece pronto);
+ *                                     "from" 3029.28 e "money": true contam dinheiro, com centavos ("ms")
  *   wait 800                          espera, em ms
  *   together [passos]                 passos ao mesmo tempo
  *
  * Comportamento:
  *   - toca só com 35% da cena na tela; pausa fora dela e com a aba escondida; repete depois de data-loop-pause ms
- *     (padrão 2600), voltando a tela ao começo;
+ *     (padrão 2600). A volta é uma fusão: a primeira tela aparece por cima da última e a moldura nunca some (rewind);
  *   - "reduzir movimento": sem seta e sem espera, a cena vai direto ao estado final e para (data-scene-final);
  *   - "sua vez": com mouse de verdade em cima da cena, o roteiro pausa e a seta some (data-your-turn); ao sair, volta;
  *   - data-tilt="6" (graus) num quadro: inclina seguindo o mouse, só com ponteiro fino; volta ao sair;
@@ -47,8 +51,8 @@
     else api.start()
   }
 })(typeof self !== 'undefined' ? self : this, function () {
-  const ACTIONS = ['point', 'click', 'type', 'set', 'state', 'show', 'hide', 'drag', 'scroll', 'count', 'wait', 'together']
-  const WITH_TARGET = ['point', 'click', 'type', 'set', 'show', 'hide', 'drag', 'scroll', 'count']
+  const ACTIONS = ['point', 'click', 'type', 'set', 'state', 'show', 'hide', 'insert', 'glow', 'fly', 'drag', 'scroll', 'count', 'wait', 'together']
+  const WITH_TARGET = ['point', 'click', 'type', 'set', 'show', 'hide', 'insert', 'glow', 'fly', 'drag', 'scroll', 'count']
 
   const actionOf = step => ACTIONS.find(name => step && typeof step === 'object' && Object.prototype.hasOwnProperty.call(step, name))
 
@@ -63,6 +67,7 @@
       if (WITH_TARGET.includes(name) && (typeof step[name] !== 'string' || !step[name].trim())) errors.push(`${at}: "${name}" precisa do seletor do elemento`)
       if (name === 'type' && typeof step.text !== 'string') errors.push(`${at}: "type" precisa de "text"`)
       if (name === 'drag' && typeof step.to !== 'string') errors.push(`${at}: "drag" precisa de "to" (seletor do destino)`)
+      if (name === 'fly' && (typeof step.from !== 'string' || typeof step.to !== 'string')) errors.push(`${at}: "fly" precisa de "from" e "to" (seletores)`)
       if (name === 'count' && typeof step.to !== 'number') errors.push(`${at}: "count" precisa de "to" (número)`)
       if (name === 'wait' && !(step.wait >= 0)) errors.push(`${at}: "wait" é um número de ms`)
       if (name === 'together') errors.push(...validateScript(step.together, `${at} (together)`))
@@ -145,10 +150,13 @@
 .scene-cursor svg{display:block;transform-origin:4px 3px;transition:transform .12s cubic-bezier(.3,0,.2,1)}
 .scene-cursor.is-pressed svg{transform:scale(.82)}
 .scene-ripple{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;pointer-events:none;z-index:29;border:2px solid rgba(114,84,233,.85);background:radial-gradient(circle,rgba(114,84,233,.22),rgba(114,84,233,0) 70%)}
-[data-scene].is-resetting>*:not(.scene-cursor){transition:opacity .25s;opacity:0}
+.scene-glow{position:absolute;z-index:28;pointer-events:none;border-radius:12px;border:2px solid #1f9d7c;background:rgba(31,157,124,.12);box-shadow:0 0 0 5px rgba(31,157,124,.14)}
+.scene-glow.is-light{border-color:#a6e6d0;background:rgba(166,230,208,.16);box-shadow:0 0 0 4px rgba(166,230,208,.14)}
 [data-tilt],[data-flatten]{transform:perspective(1400px) rotateX(calc(var(--flatten-x,0deg) + var(--tilt-x,0deg))) rotateY(var(--tilt-y,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 [data-tilt].is-tilting{transition:transform .12s linear}`
   const ARROW = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3 L4 22 L9.2 17.4 L12.6 25 L16 23.5 L12.7 16.1 L19.6 15.6 Z" fill="#fff" stroke="#1d2433" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+
+  const SOFT = 'cubic-bezier(.22,1,.36,1)'
 
   const media = query => typeof matchMedia === 'function' && matchMedia(query).matches
   const isReduced = () => media('(prefers-reduced-motion: reduce)')
@@ -205,18 +213,25 @@
     }
     const classes = value => String(value || '').split(/\s+/).filter(Boolean)
     const setText = (el, text) => { if (/^(INPUT|TEXTAREA)$/.test(el.tagName)) el.value = text; else el.textContent = text }
-    const reveal = async (el, show) => {
+    const ENTER = { top: 'translateY(-110%)', right: 'translateX(28px)', none: 'none' }
+    const reveal = async (el, show, step) => {
       if (show) el.hidden = false
       if (!instant) {
-        const frames = [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }]
-        await control.track(el.animate(show ? frames : frames.reverse(), { duration: 280, easing: 'ease-out' }))
+        const frames = [{ opacity: 0, transform: ENTER[step.from] || 'translateY(8px)' }, { opacity: 1, transform: 'none' }]
+        await control.track(el.animate(show ? frames : frames.reverse(), { duration: step.ms || 280, easing: step.ms ? SOFT : 'ease-out' }))
       }
       if (!show) el.hidden = true
+    }
+    /** Lugar do elemento em px da cena. */
+    const boxOf = el => {
+      const s = scene.getBoundingClientRect(), r = el.getBoundingClientRect()
+      const kx = scene.offsetWidth / (s.width || 1), ky = scene.offsetHeight / (s.height || 1)
+      return { x: (r.left - s.left) * kx, y: (r.top - s.top) * ky, w: r.width * kx, h: r.height * ky }
     }
     return {
       instant,
       async point(step) { if (!instant) await glide(pointOf(find(step.point))) },
-      async click(step) { const el = find(step.click); if (!instant) { await glide(pointOf(el)); await press() } },
+      async click(step) { const el = find(step.click); if (!instant) { await glide(pointOf(el)); await Promise.all([press(), step.press && control.track(el.animate([{ transform: 'none' }, { transform: 'scale(.94)', offset: .4 }, { transform: 'none' }], { duration: 360, easing: 'ease-in-out' }))]) } },
       async type(step) {
         const el = find(step.type)
         if (instant) return setText(el, step.text)
@@ -236,8 +251,42 @@
         if (typeof step.text === 'string') setText(el, step.text)
       },
       async state(step) { scene.setAttribute('data-state', step.state) },
-      show: step => reveal(find(step.show), true),
-      hide: step => reveal(find(step.hide), false),
+      show: step => reveal(find(step.show), true, step),
+      hide: step => reveal(find(step.hide), false, step),
+      async insert(step) {
+        if (instant) return
+        const el = find(step.insert), next = []
+        for (let e = el.nextElementSibling; e; e = e.nextElementSibling) next.push(e)
+        const up = next.length ? `translateY(${el.offsetTop - next[0].offsetTop}px)` : 'none'
+        const options = { duration: step.ms || 520, delay: step.delay || 0, easing: SOFT, fill: 'backwards' }
+        await Promise.all([
+          ...next.map(e => control.track(e.animate([{ transform: up }, { transform: 'none' }], options))),
+          control.track(el.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 0, transform: 'translateY(-14px)', offset: .35 }, { opacity: 1, transform: 'none' }], options)),
+        ])
+      },
+      async glow(step) {
+        if (instant) return
+        const b = boxOf(find(step.glow)), ring = document.createElement('div')
+        ring.className = step.light ? 'scene-glow is-light' : 'scene-glow'
+        ring.setAttribute('aria-hidden', 'true')
+        Object.assign(ring.style, { left: `${b.x - 4}px`, top: `${b.y - 3}px`, width: `${b.w + 8}px`, height: `${b.h + 6}px` })
+        scene.appendChild(ring)
+        try { await control.track(ring.animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'none', offset: .18 }, { opacity: 1, transform: 'none', offset: .72 }, { opacity: 0, transform: 'none' }], { duration: step.ms || 1800, easing: 'ease-out' })) } finally { ring.remove() }
+      },
+      async fly(step) {
+        if (instant) return
+        const el = find(step.fly), a = boxOf(find(step.from)), b = boxOf(find(step.to))
+        el.hidden = false
+        const at = (box, share) => ({ x: box.x + box.w * share - el.offsetWidth / 2, y: box.y + box.h / 2 - el.offsetHeight / 2 })
+        const p = at(a, .5), q = at(b, .5), bend = Math.min(90, Math.hypot(q.x - p.x, q.y - p.y) * .22)
+        // Curva de Bézier em 12 pontos: aparece no lugar de saída, viaja e se desfaz no destino.
+        const frames = Array.from({ length: 13 }, (_, i) => {
+          const t = i / 12, m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 - bend * 2 }
+          const on = axis => (1 - t) ** 2 * p[axis] + 2 * t * (1 - t) * m[axis] + t * t * q[axis]
+          return { transform: `translate(${on('x')}px,${on('y')}px) scale(${t < .12 ? .8 + t * 1.7 : 1})`, opacity: t < .12 ? t / .12 : t > .88 ? (1 - t) / .12 : 1 }
+        })
+        try { await control.track(el.animate(frames, { duration: step.ms || 1100, easing: 'cubic-bezier(.45,.05,.3,1)' })) } finally { el.hidden = true }
+      },
       async drag(step) {
         const el = find(step.drag), target = find(step.to)
         if (instant) return void target.appendChild(el)
@@ -261,6 +310,15 @@
       },
       async count(step) {
         const el = find(step.count), start = parseFloat(el.textContent.replace(/[^\d.-]+/g, '')) || 0
+        if (step.money) {
+          const write = value => { el.textContent = value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }
+          if (instant) return write(step.to)
+          const from = step.from ?? step.to, turns = Math.round((step.ms || 900) / 40)
+          write(from)
+          if (step.delay) await control.sleep(step.delay)
+          for (let i = 1; i <= turns; i++) { write(from + (step.to - from) * (1 - (1 - i / turns) ** 3)); await control.sleep(40) }
+          return
+        }
         if (instant) return void (el.textContent = String(step.to))
         for (let i = 1; i <= 18; i++) { el.textContent = String(Math.round(start + (step.to - start) * i / 18)); await control.sleep(40) }
       },
@@ -271,6 +329,49 @@
     const tag = scene.querySelector('script[data-scene-script]')
     if (!tag) return null
     try { return JSON.parse(tag.textContent) } catch (e) { console.warn(`[scene-player] roteiro ilegível: ${e.message}`); return null }
+  }
+
+  const frameList = root => [root, ...root.querySelectorAll('*')].filter(el => [...el.children].some(c => c.classList.contains('lay')))
+
+  /**
+   * Volta ao começo sem piscar (25/12/2026: a cena inteira apagava, com a moldura, e reaparecia de uma vez).
+   * A primeira tela, nova, aparece por cima da última em todos os quadros ao mesmo tempo; só depois o que ficou embaixo
+   * é trocado, sem recriar nada do que está à vista. Cena sem camadas (.lay) apaga, troca e acende.
+   */
+  async function rewind(scene, initial, control) {
+    const fresh = scene.cloneNode(false)
+    fresh.innerHTML = initial
+    const lives = frameList(scene), news = frameList(fresh)
+    const fade = (el, from, to, ms) => control.track(el.animate([{ opacity: from }, { opacity: to }], { duration: ms, easing: 'ease-in-out', fill: 'both' }))
+    scene.classList.add('is-resetting')
+    scene.querySelector(':scope > .scene-cursor')?.classList.remove('is-on')
+    if (!news.length || lives.length !== news.length) {
+      const parts = () => [...scene.children].filter(el => el.tagName !== 'SCRIPT')
+      await Promise.all(parts().map(el => fade(el, 1, 0, 260)))
+      scene.innerHTML = initial
+      await Promise.all(parts().map(el => fade(el, 0, 1, 320)))
+      parts().forEach(el => el.getAnimations().forEach(a => a.cancel()))
+      return
+    }
+    const pairs = lives.map((live, i) => ({ live, next: [...news[i].childNodes], first: [...news[i].children].filter(el => el.classList.contains('lay') && !el.hidden) }))
+    // O que muda por atributo fora das telas (ex.: qual celular está em destaque) volta junto com a fusão.
+    lives.forEach((live, i) => {
+      for (let a = live, b = news[i]; a !== scene && b; a = a.parentElement, b = b.parentElement) {
+        [...a.attributes].forEach(({ name }) => { if (!b.hasAttribute(name)) a.removeAttribute(name) });
+        [...b.attributes].forEach(({ name, value }) => { if (a.getAttribute(name) !== value) a.setAttribute(name, value) })
+      }
+    })
+    await Promise.all(pairs.flatMap(({ live, first }) => first.map(el => {
+      live.append(el)
+      return fade(el, 0, 1, 700)
+    })))
+    for (const { live, next, first } of pairs) {
+      [...live.childNodes].forEach(node => { if (!first.includes(node) && !node.classList?.contains('scene-cursor')) node.remove() })
+      // Em volta das telas que já estão à vista, sem tirá-las do lugar.
+      let mark = first[0]
+      next.forEach(node => { if (first.includes(node)) mark = node.nextSibling; else live.insertBefore(node, mark) })
+      first.forEach(el => el.getAnimations().forEach(a => a.cancel()))
+    }
   }
 
   /** Liga uma cena: roteiro, visibilidade, pausa, "sua vez" e "reduzir movimento". */
@@ -320,18 +421,21 @@
 
     player.restart = control.restart
     ;(async () => {
+      let clean = false
       for (;;) {
-        scene.innerHTML = initial
+        if (!clean) scene.innerHTML = initial
+        clean = false
         scene.removeAttribute('data-state')
         scene.classList.remove('is-resetting')
+        scene.querySelectorAll(':scope > :is(.scene-cursor, .scene-ripple, .scene-glow)').forEach(el => el.remove())
         addCursor()
         control.ready()
         try {
           await runSteps(steps, sceneOps(scene, control, { instant: false }), control, i => scene.setAttribute('data-scene-step', String(i + 1)))
           scene.setAttribute('data-scene-step', 'done')
           await control.sleep(Number(scene.getAttribute('data-loop-pause')) || 2600)
-          scene.classList.add('is-resetting')
-          await control.sleep(260)
+          await rewind(scene, initial, control)
+          clean = true
         } catch (e) { if (e !== RESTART) throw e }
       }
     })().catch(report)
@@ -390,5 +494,5 @@
     chapters([...root.querySelectorAll('[data-chapter][data-stage]')])
   }
 
-  return { ACTIONS, actionOf, validateScript, createControl, runSteps, playScene, start }
+  return { ACTIONS, actionOf, rewind, validateScript, createControl, runSteps, playScene, start }
 })

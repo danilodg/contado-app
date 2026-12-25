@@ -20,7 +20,7 @@ h3:where(:not(:is(.app, .desk) *)) { font-size: var(--text-card); line-height: 1
 a { color: inherit }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px }
 section:where(:not(:is(.app, .desk) *)) { padding-block: var(--section-space); position: relative }
-.wrap { max-width: 1248px; margin-inline: auto; padding-inline: 1.5rem }
+.wrap { max-width: var(--page, 1248px); margin-inline: auto; padding-inline: 1.5rem }
 .lead { font-size: var(--text-lead); color: var(--muted); max-width: 36em; text-wrap: pretty }
 .dark { background: var(--green); color: #fff }
 .dark .lead, .dark figcaption { color: #cfe3da }
@@ -32,7 +32,7 @@ section:where(:not(:is(.app, .desk) *)) { padding-block: var(--section-space); p
 .top .logo { margin-right: auto; display: flex; align-items: center; min-height: 40px }
 .top .logo img { display: block; height: 28px; width: auto }
 .top nav { display: flex; gap: 24px; font-size: .9375rem }
-.top nav a { text-decoration: none; min-height: 40px; display: flex; align-items: center }
+.top nav a { white-space: nowrap; text-decoration: none; min-height: 40px; display: flex; align-items: center }
 .top nav a:hover { text-decoration: underline; text-underline-offset: 5px }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform .2s var(--ease), background .2s }
 .btn:hover { background: #0f352d; transform: translateY(-2px) }
@@ -52,8 +52,13 @@ figcaption { font-size: .875rem; color: var(--muted); margin-top: 14px; text-ali
 .ic { width: 24px; height: 24px; flex: none }
 
 /* O celular: a tela copiada do app tem sempre 390 x 844 e é reduzida pelo zoom. */
-.phone { width: max-content; margin-inline: auto; border-radius: 40px; padding: 9px; background: #0d1a17; box-shadow: 0 30px 60px -24px rgba(12, 23, 20, .5) }
-.phone .app { border-radius: 42px }
+/* A moldura encolhe junto com a tela (mesmo --z): com medida fixa, no celular pequeno a curva de fora não batia com a de dentro. */
+.phone { width: max-content; margin-inline: auto; border-radius: calc(var(--z, .72) * 53.6px); padding: calc(var(--z, .72) * 11.6px); background: #0d1a17; box-shadow: 0 30px 60px -24px rgba(12, 23, 20, .5) }
+.phone .app { border-radius: 0 0 42px 42px }
+/* Barra do Android com o furo da câmera (Danilo, 25/12/2026). Fica acima da tela copiada, como no aparelho. */
+.phone .bar { zoom: var(--z, .72); display: flex; align-items: center; justify-content: space-between; position: relative; width: 390px; height: 36px; padding: 4px 26px 0; border-radius: 42px 42px 0 0; background: #f6f7f3; color: #14213d; font: 600 14px/1 'Instrument Sans', sans-serif }
+.phone .bar::after { content: ''; position: absolute; left: 50%; top: 11px; width: 17px; height: 17px; margin-left: -8.5px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #24324a 0 22%, #05080a 26%) }
+.phone .bar svg { display: block }
 .app { zoom: var(--z, .72); position: relative !important; width: 390px !important; height: 844px !important; min-height: 0 !important; overflow: hidden !important; margin: 0 !important; text-align: left; cursor: default }
 .app .lay { position: absolute; inset: 0; overflow: hidden; transform: translateZ(0); background: #f6f7f3; pointer-events: none }
 .app .lay[hidden] { display: none }
@@ -69,7 +74,11 @@ figcaption { font-size: .875rem; color: var(--muted); margin-top: 14px; text-ali
 .desk .lay *, .desk .lay *::before, .desk .lay *::after { animation: none !important; transition: none !important }
 @media (max-width: 860px) { .desk { zoom: var(--dz, .237) } }
 
-.shot { width: max-content; max-width: 100%; margin-inline: auto; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 40px 80px -40px rgba(12, 23, 20, .6) }
+/* Notebook aberto: tampa com a câmera, tela e base. Tudo na medida da tela (--dz). */
+.shot { width: max-content; max-width: 100%; margin-inline: auto; position: relative; padding: calc(var(--dz, .47) * 34px) calc(var(--dz, .47) * 22px) calc(var(--dz, .47) * 26px); margin-bottom: calc(var(--dz, .47) * 40px); border-radius: calc(var(--dz, .47) * 36px) calc(var(--dz, .47) * 36px) 0 0; background: #0d1a17; box-shadow: 0 0 0 1px #3d5049, 0 40px 60px -34px rgba(4, 10, 8, .75) }
+.shot::before { content: ''; position: absolute; z-index: 1; left: 50%; top: calc(var(--dz, .47) * 13px); width: calc(var(--dz, .47) * 9px); height: calc(var(--dz, .47) * 9px); margin-left: calc(var(--dz, .47) * -4.5px); border-radius: 50%; background: #41544d }
+.shot::after { content: ''; position: absolute; top: 100%; left: -5.5%; right: -5.5%; height: calc(var(--dz, .47) * 36px); border-radius: 2px 2px calc(var(--dz, .47) * 36px) calc(var(--dz, .47) * 36px); background: radial-gradient(ellipse 9% 46% at 50% 0, #7f8c86 98%, transparent) no-repeat, linear-gradient(#d9dfda, #aab5af 45%, #74817b) }
+.shot .desk { border-radius: 6px }
 
 /* Perguntas */
 .faq details { border-top: 1px solid var(--line) }
@@ -107,3 +116,6 @@ figcaption { font-size: .875rem; color: var(--muted); margin-top: 14px; text-ali
   *, *::before, *::after { animation: none !important; transition: none !important }
   .js [data-reveal] { opacity: 1; transform: none }
 }
+/* Janela estreita ainda com o menu: sem isto o botão do topo passava da borda. */
+@media (min-width: 861px) and (max-width: 1100px) { .top .btn + .btn { margin-left: -6px } .trust a { white-space: nowrap } .top .wrap { gap: 16px } .top nav { gap: 14px } .top nav a[href='#comparar'], .top nav a[href='#privacidade'] { display: none } }
+@media (min-width: 861px) and (max-width: 940px) { .top nav a[href='#avisos'] { display: none } }

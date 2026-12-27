@@ -198,6 +198,7 @@
 .app .ct-modal.ct-modal.ct-modal{ animation: auto ease 0s 1 normal none running none; }
 .app .fixed:has(> .ct-modal) > button:first-child{ animation: auto ease 0s 1 normal none running none; }
 .app .ct-desfazer-area{ left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom,0px)); z-index: 110; pointer-events: none; width: min(28rem, -2rem + 390.0px); position: fixed; transform: translate(-50%); }
+.app:has(.ct-modal) .ct-desfazer-area{ top: calc(.75rem + env(safe-area-inset-top,0px)); bottom: auto; }
 .app .ct-desfazer{ border: 1px solid var(--ct-linha); border-radius: var(--ct-r-m); background: var(--ct-superficie); color: var(--text-main); box-shadow: var(--card-shadow-elevated); pointer-events: auto; align-items: center; gap: 0.5rem; padding: 0.6rem 0.5rem 0.6rem 1rem; animation: 0.38s cubic-bezier(0.2, 1.25, 0.4, 1) 0s 1 normal none running ct-notice-in; display: flex; }
 .app .ct-desfazer-texto{ flex: 1 1 0%; min-width: 0px; font-size: 0.875rem; display: grid; }
 .app .ct-desfazer-texto span{ color: var(--text-muted); text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; overflow: hidden; }
@@ -333,6 +334,15 @@
 .app .txm-row{ grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr); align-items: end; gap: 0.35rem 0.75rem; display: grid; }
 .app .txm-row > .ff-field:only-child{ grid-column: 1 / -1; }
 .app .txm-when-text{ flex: 1 1 0%; min-width: 0px; font-size: 0.85rem; font-weight: 600; line-height: 1.2; }
+.app .txm-tools{ flex-wrap: wrap; gap: 0.5rem; display: flex; }
+.app .txm-tool{ background: var(--ct-linha-suave); max-width: 12rem; min-height: 40px; color: var(--text-main); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; border: 0px; border-radius: 999px; align-items: center; gap: 0.4rem; padding: 0px 0.7rem; font-size: 0.88rem; font-weight: 600; display: inline-flex; }
+.app .txm-tool span{ text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.app .txm-tool svg{ color: var(--text-muted); flex: 0 0 auto; }
+.app .txm-tool svg:last-child{ transition: transform 0.18s; }
+.app .txm-tool.is-on{ background: var(--ct-verde-2); box-shadow: inset 0 0 0 1.5px var(--ct-verde-m); }
+.app .txm-tool.is-on svg:last-child{ transform: rotate(180deg); }
+.app .txm-repeat{ gap: 0.75rem; display: grid; }
+.app .txm-actions--one > *{ flex: 1 1 0%; }
 .app .txm-actions{ flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5rem; margin-top: 0.25rem; display: flex; }
 .app .txm-form{ gap: 0.75rem; }
 .app .txm-grid{ gap: 0.6rem; }

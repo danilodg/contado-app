@@ -62,13 +62,11 @@
 @layer utilities{.desk .gap-1\.5{ gap: calc(var(--spacing) * 1.5); }}
 @layer utilities{.desk .rounded-\[8px\]{ border-radius: 8px; }}
 @layer utilities{.desk .border{ border-style: var(--tw-border-style); border-width: 1px; }}
-@layer utilities{.desk .border-\[color\:var\(--button-secondary-border\)\]{ border-color: var(--button-secondary-border); }}
 @layer utilities{.desk .border-\[color\:var\(--card-border\)\],.desk .border-\[color\:var\(--card-border\)\]\/50{ border-color: var(--card-border); }}
 @layer utilities{.desk .border-\[color\:var\(--panel-border\)\]{ border-color: var(--panel-border); }}
 @layer utilities{.desk .bg-\[color\:var\(--card-bg\)\]{ background-color: var(--card-bg); }}
 @layer utilities{.desk .bg-\[color\:var\(--surface-menu\)\]{ background-color: var(--surface-menu); }}
 @layer utilities{.desk .bg-\[color\:var\(--surface-soft\)\]{ background-color: var(--surface-soft); }}
-@layer utilities{.desk .bg-\[var\(--button-secondary-bg\)\]{ background-color: var(--button-secondary-bg); }}
 @layer utilities{.desk .bg-black\/40{ background-color: rgba(0, 0, 0, 0.4); }}
 @layer utilities{.desk .bg-black\/40{ background-color: color-mix(in oklab, var(--color-black) 40%, transparent); }}
 @layer utilities{.desk .bg-\[linear-gradient\(135deg\,var\(--accent-start\)\,var\(--accent-mid\)_55\%\,var\(--accent-end\)\)\]{ background-image: linear-gradient(135deg,var(--accent-start),var(--accent-mid) 55%,var(--accent-end)); }}
@@ -83,7 +81,6 @@
 @layer utilities{.desk .font-medium{ --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); }}
 @layer utilities{.desk .font-semibold{ --tw-font-weight: var(--font-weight-semibold); font-weight: var(--font-weight-semibold); }}
 @layer utilities{.desk .tracking-\[-0\.03em\]{ --tw-tracking: -.03em; letter-spacing: -0.03em; }}
-@layer utilities{.desk .text-\[color\:var\(--button-secondary-text\)\]{ color: var(--button-secondary-text); }}
 @layer utilities{.desk .text-\[color\:var\(--text-main\)\]{ color: var(--text-main); }}
 @layer utilities{.desk .text-\[color\:var\(--text-soft\)\]{ color: var(--text-soft); }}
 @layer utilities{.desk .text-white{ color: var(--color-white); }}
@@ -143,14 +140,10 @@
 .desk .ff-label{ color: var(--text-soft); font-size: 0.85rem; font-weight: 600; }
 .desk .ff-control{ box-sizing: border-box; border: 1px solid var(--input-border); border-radius: var(--ct-r-s); background: var(--input-bg); width: 100%; min-width: 0px; min-height: 42px; color: var(--text-main); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; align-items: center; gap: 0.5rem; padding: 0px 0.8rem; font-size: 0.95rem; transition: border-color 0.15s, box-shadow 0.15s; display: flex; }
 .desk .ff-input::placeholder{ color: var(--text-muted); }
-.desk .ff-select{ text-align: left; cursor: pointer; justify-content: space-between; }
-.desk .ff-select-value{ text-overflow: ellipsis; white-space: nowrap; flex: 1 1 0%; min-width: 0px; font-weight: 600; overflow: hidden; }
-.desk .ff-chev{ color: var(--text-muted); flex: 0 0 auto; transition: transform 0.2s; }
 .desk .ff-seg{ border: 1px solid var(--ct-linha-suave); border-radius: var(--ct-r-m); background: var(--nav-bg); isolation: isolate; grid-auto-columns: minmax(0px, 1fr); grid-auto-flow: column; padding: 3px; display: grid; position: relative; }
 .desk .ff-seg-pill{ z-index: -1; top: 3px; bottom: 3px; left: calc(3px + (100% - 6px) / var(--n) * var(--i)); width: calc((100% - 6px) / var(--n)); border-radius: var(--ct-r-s); background: var(--ct-superficie); box-shadow: 0 1px 3px var(--accent-shadow); transition: left 0.25s cubic-bezier(0.3, 1.2, 0.5, 1); position: absolute; }
 .desk .ff-seg button{ border-radius: var(--ct-r-s); min-width: 0px; min-height: 38px; color: var(--text-muted); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; background: 0px 0px; border: 0px; padding: 0px 0.4rem; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; overflow: hidden; }
 .desk .ff-seg button.is-on{ color: var(--text-main); }
-.desk .ff-seg--sm button{ min-height: 34px; font-size: 0.85rem; }
 .desk .ff-money-wrap{ gap: 0.5rem; display: grid; }
 .desk .ff-money{ cursor: text; justify-content: center; align-items: baseline; gap: 0.35rem; display: flex; }
 .desk .ff-money-cur{ font-family: var(--ct-display); color: var(--text-muted); font-size: 1.4rem; font-weight: 600; }
@@ -253,18 +246,12 @@
 .desk .txm-chip{ border: 1px solid var(--ct-linha); border-radius: var(--ct-r-s); background: var(--ct-superficie); color: var(--text-soft); cursor: pointer; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; font-size: 0.85rem; display: inline-flex; }
 .desk .txm-chip i{ background: color-mix(in srgb, var(--cat) var(--ct-cat-mix), var(--text-main)); border-radius: 3px; width: 8px; height: 8px; }
 .desk .txm-chip.is-on{ border-color: color-mix(in srgb, var(--cat) 70%, var(--text-main)); background: color-mix(in srgb, var(--cat) 12%, var(--ct-superficie)); color: var(--text-main); font-weight: 600; }
-.desk .txm-pay-head{ justify-content: space-between; align-items: center; display: flex; }
-.desk .txm-pay{ gap: 0.4rem; min-width: 0px; display: grid; }
-.desk .txm-pay-strip{ scrollbar-width: none; gap: 8px; margin: 0px -1rem; padding: 2px 1rem; scroll-padding: 0px 1rem; display: flex; overflow-x: auto; }
-.desk .txm-pay-strip.txm-pay-strip::-webkit-scrollbar{ display: none; }
-.desk .txm-pay-item{ border: 1px solid var(--ct-linha); border-radius: var(--ct-r-m); background: var(--ct-superficie); max-width: 11rem; min-height: 52px; color: var(--text-main); font: inherit; text-align: left; cursor: pointer; flex: 0 0 auto; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; display: flex; }
-.desk .txm-pay-item.is-on{ border-color: var(--ct-verde-m); background: var(--ct-verde-2); box-shadow: inset 0 0 0 1px var(--ct-verde-m); }
-.desk .txm-pay-icon{ background: var(--cat); width: 34px; height: 34px; color: var(--ink); border-radius: 10px; flex: 0 0 auto; place-items: center; display: grid; }
-.desk .txm-pay-text{ min-width: 0px; display: grid; }
-.desk .txm-pay-text > *{ text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
-.desk .txm-pay-text b{ font-size: 0.9rem; font-weight: 600; }
-.desk .txm-pay-text span{ color: var(--text-muted); font-size: 0.78rem; }
-.desk .txm-row{ grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr); align-items: end; gap: 0.35rem 0.75rem; display: grid; }
+.desk .txm-tools{ flex-wrap: wrap; gap: 0.5rem; display: flex; }
+.desk .txm-tool{ background: var(--ct-linha-suave); max-width: 12rem; min-height: 40px; color: var(--text-main); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; border: 0px; border-radius: 999px; align-items: center; gap: 0.4rem; padding: 0px 0.7rem; font-size: 0.88rem; font-weight: 600; display: inline-flex; }
+.desk .txm-tool span{ text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.desk .txm-tool svg{ color: var(--text-muted); flex: 0 0 auto; }
+.desk .txm-tool svg:last-child{ transition: transform 0.18s; }
+.desk .txm-actions--one > *{ flex: 1 1 0%; }
 .desk .txm-actions{ flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5rem; margin-top: 0.25rem; display: flex; }
 .desk .left-card{ border-radius: var(--ct-r-s); width: 100%; color: inherit; font: inherit; text-align: left; cursor: pointer; background: 0px 0px; border: 0px; gap: 4px; padding: 0px; display: grid; position: relative; }
 .desk .left-card__label{ justify-content: space-between; align-items: center; gap: 8px; display: flex; }
@@ -520,4 +507,3 @@
 .desk .tx-spending li .ct-num{ font-weight: 600; }
 .desk .tx-spending i{ background: var(--ct-linha-suave); border-radius: 999px; grid-column: 1 / -1; height: 8px; overflow: hidden; }
 .desk .tx-spending i b{ border-radius: inherit; background: color-mix(in srgb, var(--cat) 82%, var(--text-main)); height: 100%; display: block; }
-.desk .wl-add,.desk .txm-pay-add{ min-height: 44px; color: var(--ct-verde-m); font: 600 .9rem var(--ct-texto); white-space: nowrap; cursor: pointer; background: 0px 0px; border: 0px; border-radius: 8px; align-items: center; gap: 0.3rem; margin-block: -10px; padding: 0px 0.4rem; display: inline-flex; }

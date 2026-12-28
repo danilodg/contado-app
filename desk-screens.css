@@ -508,3 +508,5 @@
 .desk .tx-spending i{ background: var(--ct-linha-suave); border-radius: 999px; grid-column: 1 / -1; height: 8px; overflow: hidden; }
 .desk .tx-spending i b{ border-radius: inherit; background: color-mix(in srgb, var(--cat) 82%, var(--text-main)); height: 100%; display: block; }
 .desk .phr{ gap: 0.5rem; display: grid; }
+.desk .txm-split{ min-height: 44px; color: var(--ct-verde-m); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; background: 0px 0px; border: 0px; justify-self: start; align-items: center; gap: 0.45rem; padding: 0px; font-size: 0.88rem; font-weight: 600; display: inline-flex; }
+.desk .txm-fieldset > .txm-split{ margin-bottom: -0.5rem; }

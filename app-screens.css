@@ -788,3 +788,14 @@
 .app .phr-line > span{ flex: 1 1 0%; min-width: 0px; }
 .app .phr-line > svg{ flex: 0 0 auto; }
 .app .phr-line.is-good{ color: var(--ct-verde-m); }
+.app .ff-control.is-open{ border-color: var(--ct-verde-m); box-shadow: 0 0 0 3px var(--ct-verde-2); outline: none; }
+.app .ff-select-value.is-empty{ color: var(--text-muted); font-weight: 400; }
+.app .ff-select.is-open .ff-chev:not(.ff-chev--still){ transform: rotate(180deg); }
+.app .ff-pop{ z-index: 80; box-sizing: border-box; border: 1px solid var(--ct-linha); border-radius: var(--ct-r-m); background: var(--modal-bg); box-shadow: var(--card-shadow-elevated), 0 18px 40px -18px #00000059; transform-origin: center top; outline: none; margin: 0px; animation: 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal none running ff-pop-in; overflow-y: auto; }
+.app .ff-pop.is-up{ transform-origin: center bottom; animation-name: ff-pop-in-up; }
+.app .ff-list{ padding: 0.3rem; list-style: none; }
+.app .ff-option{ border-radius: var(--ct-r-s); min-height: 44px; color: var(--text-main); cursor: pointer; align-items: center; gap: 0.6rem; padding: 0.45rem 0.7rem; display: flex; }
+.app .ff-option.is-active{ background: var(--surface-hover-strong); }
+.app .ff-option-text{ flex: 1 1 0%; min-width: 0px; display: grid; }
+.app .txm-split{ min-height: 44px; color: var(--ct-verde-m); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; background: 0px 0px; border: 0px; justify-self: start; align-items: center; gap: 0.45rem; padding: 0px; font-size: 0.88rem; font-weight: 600; display: inline-flex; }
+.app .txm-fieldset > .txm-split{ margin-bottom: -0.5rem; }

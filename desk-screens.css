@@ -507,3 +507,4 @@
 .desk .tx-spending li .ct-num{ font-weight: 600; }
 .desk .tx-spending i{ background: var(--ct-linha-suave); border-radius: 999px; grid-column: 1 / -1; height: 8px; overflow: hidden; }
 .desk .tx-spending i b{ border-radius: inherit; background: color-mix(in srgb, var(--cat) 82%, var(--text-main)); height: 100%; display: block; }
+.desk .phr{ gap: 0.5rem; display: grid; }

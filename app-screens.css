@@ -154,6 +154,9 @@
 .app .ff-label em{ color: var(--text-muted); margin-left: 0.4rem; font-style: normal; font-weight: 500; }
 .app .ff-control{ box-sizing: border-box; border: 1px solid var(--input-border); border-radius: var(--ct-r-s); background: var(--input-bg); width: 100%; min-width: 0px; min-height: 42px; color: var(--text-main); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; align-items: center; gap: 0.5rem; padding: 0px 0.8rem; font-size: 0.95rem; transition: border-color 0.15s, box-shadow 0.15s; display: flex; }
 .app .ff-input::placeholder{ color: var(--text-muted); }
+.app .ff-with-trailing{ display: block; position: relative; }
+.app .ff-with-trailing > .ff-input{ padding-right: 48px; }
+.app .ff-with-trailing > button{ position: absolute; top: 50%; right: 4px; transform: translateY(-50%); }
 .app .ff-select{ text-align: left; cursor: pointer; justify-content: space-between; }
 .app .ff-select-value{ text-overflow: ellipsis; white-space: nowrap; flex: 1 1 0%; min-width: 0px; font-weight: 600; overflow: hidden; }
 .app .ff-chev{ color: var(--text-muted); flex: 0 0 auto; transition: transform 0.2s; }
@@ -767,3 +770,21 @@
 .app .wl-row-text strong{ overflow-wrap: anywhere; font-weight: 600; }
 .app .wl-row-text span{ color: var(--text-muted); font-size: 0.8125rem; }
 .app .wl-row-value{ white-space: nowrap; flex: 0 0 auto; font-weight: 600; }
+.app .phr{ gap: 0.5rem; display: grid; }
+.app .phr-mic{ background: var(--ct-verde-2); width: 36px; height: 36px; color: var(--ct-verde-m); cursor: pointer; border: 0px; border-radius: 50%; flex: 0 0 auto; place-items: center; padding: 0px; display: grid; position: relative; }
+.app .phr-mic::after{ content: ""; position: absolute; inset: -4px; }
+.app .phr-mic.is-stop{ background: color-mix(in srgb, var(--ct-saida) 14%, var(--ct-superficie)); color: var(--ct-saida); }
+.app .phr-live.phr-live{ border-color: var(--ct-verde-m); box-shadow: 0 0 0 3px var(--ct-verde-2); padding: 3px 4px 3px 0.8rem; }
+.app .phr-heard{ flex: 1 1 0%; min-width: 0px; font-size: 0.9rem; line-height: 1.25; }
+.app .phr-waves{ height: 22px; color: var(--ct-verde-m); flex: 0 0 auto; align-items: center; gap: 3px; display: inline-flex; }
+.app .phr-waves i{ background: currentcolor; border-radius: 3px; width: 3px; height: 8px; animation: 1s ease-in-out 0s infinite normal none running phr-wave; }
+.app .phr-waves i:nth-child(2){ animation-delay: 0.12s; }
+.app .phr-waves i:nth-child(3){ animation-delay: 0.24s; }
+.app .phr-waves i:nth-child(4){ animation-delay: 0.36s; }
+.app .phr-waves i:nth-child(5){ animation-delay: 0.48s; }
+.app .phr-waves i,.app .phr-spin{ animation: auto ease 0s 1 normal none running none; }
+.app .phr-link{ min-height: 32px; color: var(--ct-verde-m); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; background: 0px 0px; border: 0px; flex: 0 0 auto; padding: 0px 0.3rem; font-size: 0.82rem; font-weight: 600; }
+.app .phr-line{ color: var(--text-soft); align-items: center; gap: 0.4rem; margin: 0px; font-size: 0.82rem; font-weight: 600; display: flex; }
+.app .phr-line > span{ flex: 1 1 0%; min-width: 0px; }
+.app .phr-line > svg{ flex: 0 0 auto; }
+.app .phr-line.is-good{ color: var(--ct-verde-m); }

@@ -246,6 +246,8 @@
 .desk .txm-chip{ border: 1px solid var(--ct-linha); border-radius: var(--ct-r-s); background: var(--ct-superficie); color: var(--text-soft); cursor: pointer; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; font-size: 0.85rem; display: inline-flex; }
 .desk .txm-chip i{ background: color-mix(in srgb, var(--cat) var(--ct-cat-mix), var(--text-main)); border-radius: 3px; width: 8px; height: 8px; }
 .desk .txm-chip.is-on{ border-color: color-mix(in srgb, var(--cat) 70%, var(--text-main)); background: color-mix(in srgb, var(--cat) 12%, var(--ct-superficie)); color: var(--text-main); font-weight: 600; }
+.desk .txm-split{ min-height: 44px; color: var(--ct-verde-m); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; background: 0px 0px; border: 0px; justify-self: start; align-items: center; gap: 0.45rem; padding: 0px; font-size: 0.88rem; font-weight: 600; display: inline-flex; }
+.desk .txm-fieldset > .txm-split{ margin-bottom: -0.5rem; }
 .desk .txm-tools{ flex-wrap: wrap; gap: 0.5rem; display: flex; }
 .desk .txm-tool{ background: var(--ct-linha-suave); max-width: 12rem; min-height: 40px; color: var(--text-main); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; border: 0px; border-radius: 999px; align-items: center; gap: 0.4rem; padding: 0px 0.7rem; font-size: 0.88rem; font-weight: 600; display: inline-flex; }
 .desk .txm-tool span{ text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
@@ -507,6 +509,8 @@
 .desk .tx-spending li .ct-num{ font-weight: 600; }
 .desk .tx-spending i{ background: var(--ct-linha-suave); border-radius: 999px; grid-column: 1 / -1; height: 8px; overflow: hidden; }
 .desk .tx-spending i b{ border-radius: inherit; background: color-mix(in srgb, var(--cat) 82%, var(--text-main)); height: 100%; display: block; }
+.desk .txm-receipt{ box-sizing: border-box; border: 1px dashed var(--ct-linha); border-radius: var(--ct-r-s); background: var(--ct-superficie); width: 100%; min-height: 48px; color: var(--text-main); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; text-align: left; cursor: pointer; align-items: center; gap: 0.6rem; padding: 0.1rem 0.8rem; font-size: 0.92rem; display: flex; }
+.desk .txm-receipt > svg{ color: var(--ct-verde-m); flex: 0 0 auto; }
+.desk .txm-receipt > span{ flex: 1 1 0%; }
+.desk .txm-receipt > b{ color: var(--ct-verde-m); font-size: 0.88rem; font-weight: 600; }
 .desk .phr{ gap: 0.5rem; display: grid; }
-.desk .txm-split{ min-height: 44px; color: var(--ct-verde-m); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; background: 0px 0px; border: 0px; justify-self: start; align-items: center; gap: 0.45rem; padding: 0px; font-size: 0.88rem; font-weight: 600; display: inline-flex; }
-.desk .txm-fieldset > .txm-split{ margin-bottom: -0.5rem; }

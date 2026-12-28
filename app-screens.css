@@ -153,14 +153,23 @@
 .app .ff-label{ color: var(--text-soft); font-size: 0.85rem; font-weight: 600; }
 .app .ff-label em{ color: var(--text-muted); margin-left: 0.4rem; font-style: normal; font-weight: 500; }
 .app .ff-control{ box-sizing: border-box; border: 1px solid var(--input-border); border-radius: var(--ct-r-s); background: var(--input-bg); width: 100%; min-width: 0px; min-height: 42px; color: var(--text-main); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; align-items: center; gap: 0.5rem; padding: 0px 0.8rem; font-size: 0.95rem; transition: border-color 0.15s, box-shadow 0.15s; display: flex; }
+.app .ff-control.is-open{ border-color: var(--ct-verde-m); box-shadow: 0 0 0 3px var(--ct-verde-2); outline: none; }
 .app .ff-input::placeholder{ color: var(--text-muted); }
 .app .ff-with-trailing{ display: block; position: relative; }
 .app .ff-with-trailing > .ff-input{ padding-right: 48px; }
 .app .ff-with-trailing > button{ position: absolute; top: 50%; right: 4px; transform: translateY(-50%); }
 .app .ff-select{ text-align: left; cursor: pointer; justify-content: space-between; }
 .app .ff-select-value{ text-overflow: ellipsis; white-space: nowrap; flex: 1 1 0%; min-width: 0px; font-weight: 600; overflow: hidden; }
+.app .ff-select-value.is-empty{ color: var(--text-muted); font-weight: 400; }
 .app .ff-chev{ color: var(--text-muted); flex: 0 0 auto; transition: transform 0.2s; }
+.app .ff-select.is-open .ff-chev:not(.ff-chev--still){ transform: rotate(180deg); }
 .app .ff-dot{ border-radius: 3px; flex: 0 0 auto; width: 9px; height: 9px; }
+.app .ff-pop{ z-index: 80; box-sizing: border-box; border: 1px solid var(--ct-linha); border-radius: var(--ct-r-m); background: var(--modal-bg); box-shadow: var(--card-shadow-elevated), 0 18px 40px -18px #00000059; transform-origin: center top; outline: none; margin: 0px; animation: 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal none running ff-pop-in; overflow-y: auto; }
+.app .ff-pop.is-up{ transform-origin: center bottom; animation-name: ff-pop-in-up; }
+.app .ff-list{ padding: 0.3rem; list-style: none; }
+.app .ff-option{ border-radius: var(--ct-r-s); min-height: 44px; color: var(--text-main); cursor: pointer; align-items: center; gap: 0.6rem; padding: 0.45rem 0.7rem; display: flex; }
+.app .ff-option.is-active{ background: var(--surface-hover-strong); }
+.app .ff-option-text{ flex: 1 1 0%; min-width: 0px; display: grid; }
 .app .ff-switch{ background: var(--input-border); cursor: pointer; border: 0px; border-radius: 999px; flex: 0 0 auto; width: 44px; height: 26px; padding: 0px; transition: background-color 0.2s; position: relative; }
 .app .ff-switch-thumb{ background: var(--ct-superficie); border-radius: 50%; width: 20px; height: 20px; transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1); position: absolute; top: 3px; left: 3px; box-shadow: rgba(0, 0, 0, 0.25) 0px 1px 3px; }
 .app .ff-switch.is-on{ background: var(--ct-verde-m); }
@@ -314,15 +323,9 @@
 .app .txm.txm{ --txm-focus: 0 0 0 2px var(--modal-bg), 0 0 0 4px var(--ct-verde-m); max-width: 34rem; }
 .app .txm-form{ gap: 0.95rem; display: grid; }
 .app .txm-field{ gap: 0.35rem; min-width: 0px; display: grid; }
-.app .txm-field > label,.app .txm-fieldset > legend{ color: var(--text-soft); font-size: 0.85rem; font-weight: 600; }
 .app .txm-fieldset{ border: 0px; margin: 0px; padding: 0px; }
-.app .txm-fieldset > legend{ margin-bottom: 0.35rem; padding: 0px; }
 .app .txm-grid{ grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr); gap: 0.75rem; display: grid; }
 .app .txm-hint{ color: var(--text-muted); margin: 0px; font-size: 0.85rem; }
-.app .txm-chips{ flex-wrap: wrap; gap: 0.4rem; display: flex; }
-.app .txm-chip{ border: 1px solid var(--ct-linha); border-radius: var(--ct-r-s); background: var(--ct-superficie); color: var(--text-soft); cursor: pointer; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; font-size: 0.85rem; display: inline-flex; }
-.app .txm-chip i{ background: color-mix(in srgb, var(--cat) var(--ct-cat-mix), var(--text-main)); border-radius: 3px; width: 8px; height: 8px; }
-.app .txm-chip.is-on{ border-color: color-mix(in srgb, var(--cat) 70%, var(--text-main)); background: color-mix(in srgb, var(--cat) 12%, var(--ct-superficie)); color: var(--text-main); font-weight: 600; }
 .app .txm-pay-head{ justify-content: space-between; align-items: center; display: flex; }
 .app .txm-pay{ gap: 0.4rem; min-width: 0px; display: grid; }
 .app .txm-pay-strip{ scrollbar-width: none; gap: 8px; margin: 0px -1rem; padding: 2px 1rem; scroll-padding: 0px 1rem; display: flex; overflow-x: auto; }
@@ -337,6 +340,8 @@
 .app .txm-row{ grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr); align-items: end; gap: 0.35rem 0.75rem; display: grid; }
 .app .txm-row > .ff-field:only-child{ grid-column: 1 / -1; }
 .app .txm-when-text{ flex: 1 1 0%; min-width: 0px; font-size: 0.85rem; font-weight: 600; line-height: 1.2; }
+.app .txm-split{ min-height: 44px; color: var(--ct-verde-m); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; background: 0px 0px; border: 0px; justify-self: start; align-items: center; gap: 0.45rem; padding: 0px; font-size: 0.88rem; font-weight: 600; display: inline-flex; }
+.app .txm-fieldset > .txm-split{ margin-bottom: -0.5rem; }
 .app .txm-tools{ flex-wrap: wrap; gap: 0.5rem; display: flex; }
 .app .txm-tool{ background: var(--ct-linha-suave); max-width: 12rem; min-height: 40px; color: var(--text-main); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; border: 0px; border-radius: 999px; align-items: center; gap: 0.4rem; padding: 0px 0.7rem; font-size: 0.88rem; font-weight: 600; display: inline-flex; }
 .app .txm-tool span{ text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
@@ -349,7 +354,6 @@
 .app .txm-actions{ flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5rem; margin-top: 0.25rem; display: flex; }
 .app .txm-form{ gap: 0.75rem; }
 .app .txm-grid{ gap: 0.6rem; }
-.app .txm-chip{ padding: 0.35rem 0.6rem; font-size: 0.82rem; }
 .app .txm-row{ column-gap: 0.6rem; }
 .app .txm-actions > *{ flex: 1 1 auto; }
 .app .tf-path{ grid-template-columns: minmax(0px, 1fr) 44px minmax(0px, 1fr); align-items: start; gap: 0.4rem; display: grid; }
@@ -770,6 +774,10 @@
 .app .wl-row-text strong{ overflow-wrap: anywhere; font-weight: 600; }
 .app .wl-row-text span{ color: var(--text-muted); font-size: 0.8125rem; }
 .app .wl-row-value{ white-space: nowrap; flex: 0 0 auto; font-weight: 600; }
+.app .txm-receipt{ box-sizing: border-box; border: 1px dashed var(--ct-linha); border-radius: var(--ct-r-s); background: var(--ct-superficie); width: 100%; min-height: 48px; color: var(--text-main); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; text-align: left; cursor: pointer; align-items: center; gap: 0.6rem; padding: 0.1rem 0.8rem; font-size: 0.92rem; display: flex; }
+.app .txm-receipt > svg{ color: var(--ct-verde-m); flex: 0 0 auto; }
+.app .txm-receipt > span{ flex: 1 1 0%; }
+.app .txm-receipt > b{ color: var(--ct-verde-m); font-size: 0.88rem; font-weight: 600; }
 .app .phr{ gap: 0.5rem; display: grid; }
 .app .phr-mic{ background: var(--ct-verde-2); width: 36px; height: 36px; color: var(--ct-verde-m); cursor: pointer; border: 0px; border-radius: 50%; flex: 0 0 auto; place-items: center; padding: 0px; display: grid; position: relative; }
 .app .phr-mic::after{ content: ""; position: absolute; inset: -4px; }
@@ -788,14 +796,3 @@
 .app .phr-line > span{ flex: 1 1 0%; min-width: 0px; }
 .app .phr-line > svg{ flex: 0 0 auto; }
 .app .phr-line.is-good{ color: var(--ct-verde-m); }
-.app .ff-control.is-open{ border-color: var(--ct-verde-m); box-shadow: 0 0 0 3px var(--ct-verde-2); outline: none; }
-.app .ff-select-value.is-empty{ color: var(--text-muted); font-weight: 400; }
-.app .ff-select.is-open .ff-chev:not(.ff-chev--still){ transform: rotate(180deg); }
-.app .ff-pop{ z-index: 80; box-sizing: border-box; border: 1px solid var(--ct-linha); border-radius: var(--ct-r-m); background: var(--modal-bg); box-shadow: var(--card-shadow-elevated), 0 18px 40px -18px #00000059; transform-origin: center top; outline: none; margin: 0px; animation: 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal none running ff-pop-in; overflow-y: auto; }
-.app .ff-pop.is-up{ transform-origin: center bottom; animation-name: ff-pop-in-up; }
-.app .ff-list{ padding: 0.3rem; list-style: none; }
-.app .ff-option{ border-radius: var(--ct-r-s); min-height: 44px; color: var(--text-main); cursor: pointer; align-items: center; gap: 0.6rem; padding: 0.45rem 0.7rem; display: flex; }
-.app .ff-option.is-active{ background: var(--surface-hover-strong); }
-.app .ff-option-text{ flex: 1 1 0%; min-width: 0px; display: grid; }
-.app .txm-split{ min-height: 44px; color: var(--ct-verde-m); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; background: 0px 0px; border: 0px; justify-self: start; align-items: center; gap: 0.45rem; padding: 0px; font-size: 0.88rem; font-weight: 600; display: inline-flex; }
-.app .txm-fieldset > .txm-split{ margin-bottom: -0.5rem; }

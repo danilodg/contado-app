@@ -4,4 +4,4 @@ Site do Contado: https://danilodg.github.io/contado-app/
 
 Aqui fica só o site pronto e o instalador para Android.
 
-SHA-256 do contado.apk: `f6544fab92db8433a3364659fedf4f12675f7c54cfec263e3a88d3c82e048fb4`
+SHA-256 do contado.apk: `b84409890ef2f5ddeced85cac319a73199caf65a4fa5f7f9a08d08ed1102a78c`
